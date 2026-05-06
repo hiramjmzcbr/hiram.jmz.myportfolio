@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="logo/png" href="img/logo2.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio — Ingeniero Mecánico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --surface: #1e1e1e;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.18);
+    --text: #f0f0f0;
+    --text-muted: #888;
+    --text-dim: #555;
+    --accent: #c0c0c0;
+    --accent-bright: #e8e8e8;
+    --red: #cc0000;
+    --red-glow: rgba(204,0,0,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo img {
+  height: 45px;
+  width: auto;
+  object-fit: contain;
+  animation: slideIn 2s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(600px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+  
+
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent-bright); }
+
+  .nav-cv {
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid var(--border-strong);
+    padding: 0.45rem 1rem;
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+
+  .nav-cv:hover {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.2rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-label span {
+    color: var(--red);
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--accent-bright);
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--text-muted);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--accent-bright);
+    color: #000;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { background: #fff; }
+
+  .btn-ghost {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent-bright); }
+
+  .hero-stats {
+    margin-top: 5rem;
+    display: flex;
+    gap: 3rem;
+    border-top: 1px solid var(--border);
+    padding-top: 2.5rem;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-bright);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 0.35rem;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 3rem;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-tag::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 40px;
+    background: var(--border-strong);
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: var(--accent-bright);
+    letter-spacing: -0.02em;
+    margin-bottom: 3.5rem;
+    line-height: 1.2;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .about-text p strong {
+    color: var(--accent-bright);
+    font-weight: 500;
+  }
+
+  .about-info {}
+
+  .info-block {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    background: var(--surface);
+  }
+
+  .info-block-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .info-block-value {
+    font-size: 0.95rem;
+    color: var(--accent-bright);
+    font-weight: 400;
+  }
+
+  /* ── SKILLS ── */
+  #skills {}
+
+  .skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .skill-cat {
+    background: var(--surface);
+    padding: 1.75rem 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-cat:last-child { border-bottom: none; }
+
+  .skill-cat-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    min-width: 130px;
+    flex-shrink: 0;
+  }
+
+  .skill-cat-divider {
+    width: 1px;
+    align-self: stretch;
+    background: var(--border-strong);
+    flex-shrink: 0;
+    margin: 0.25rem 0;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  .skill-tag {
+    font-size: 0.78rem;
+    padding: 1rem 1.1rem;
+    border: none;
+    border-radius: 6px;
+    color: var(--text-muted);
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 90px;
+    text-align: center;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent-bright);
+  }
+
+  .skill-tag i {
+    font-size: 2.2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .skill-tag img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    filter: grayscale(1) brightness(1.8);
+  }
+
+  .skill-tag svg {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .project-card {
+    background: var(--surface);
+    padding: 0;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .project-card:nth-child(3n) { border-right: none; }
+  .project-card:nth-last-child(-n+3) { border-bottom: none; }
+
+  .project-card:hover { background: #242424; }
+
+  .project-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--bg3);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+
+  .project-thumb-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  .project-thumb-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .project-thumb svg {
+    opacity: 0.12;
+    width: 64px;
+    height: 64px;
+  }
+
+  .project-info {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--accent-bright);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .project-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: 1rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+  }
+
+  .project-tag {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── CONTACT ── */
+  #contact {}
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-left p {
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all 0.2s;
+    background: var(--surface);
+  }
+
+  .contact-link:hover {
+    border-color: var(--border-strong);
+    color: var(--accent-bright);
+  }
+
+  .contact-link-icon {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    min-width: 70px;
+  }
+
+  .contact-right {}
+
+  .contact-form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-form-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-form-group input,
+  .contact-form-group textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    color: var(--accent-bright);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .contact-form-group input:focus,
+  .contact-form-group textarea:focus {
+    border-color: var(--border-strong);
+  }
+
+  .contact-form-group textarea {
+    height: 130px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  /* ── DIVIDER LINE ── */
+  .line-accent {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--red);
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    border-radius: 1px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { border-radius: 6px; }
+    .skill-cat { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; }
+    .skill-cat-divider { width: 100%; height: 1px; align-self: auto; margin: 0; }
+    .skill-cat-title { min-width: unset; }
+    .projects-grid { grid-template-columns: 1fr 1fr; }
+    .project-card:nth-child(3n) { border-right: 1px solid var(--border); }
+    .project-card:nth-child(2n) { border-right: none; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 2rem; }
+    footer { padding: 2rem 1.5rem; }
+  }
+
+  @media (max-width: 580px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card:nth-child(2n) { border-right: 1px solid var(--border); }
+    .project-card { border-right: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+  <img src="img/logo.png" alt="Hiram Jiménez">
+</a>  
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Proyects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="Hiram_Jimenez_Resume.pdf" class="nav-cv" download>↓ Download my CV</a>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-label"><span>●</span> Mechanical Engineer</div>
+  <h1>Hiram<br><em>Jiménez</em></h1>
+  <p class="hero-sub">
+    Hi! I'm a recently graduated Mechanical Engineer with a minor in automotive engineering. I'm always looking for new challenges that allow me to improve my skills and innovate using the latest technologies.
+  </p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">See proyects</a>
+    <a href="#contact" class="btn-ghost">Contact</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Completed Projects</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Years of Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Awards</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-tag">About</div>
+    <h2>Hello!</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm <strong>Hiram Jiménez</strong>, Mechanical Engineer from Tecnológico de Monterrey with international experience at ESTACA. 
+          Throughout my time as student I participated in various projects involving design and simulation for automotive applications.
+        </p>
+        <p>
+          During my academic and professional experience, I've worked on projects involving <strong>Product Desing, Computer-Aided Engineering </strong> 
+          and <strong>Product Bench Testing</strong>. My current goal is to apply my knowledge in a high-performing role in the car industry while continously adquiring new technical and human competencies.
+        </p>
+        <p>
+         
+        </p>
+      </div>
+      <div class="about-info">
+        <div class="info-block">
+          <div class="info-block-label">Education</div>
+          <div class="info-block-value">Tecnológico de Monterrey - Bsc. Mechanical Engineering</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Location</div>
+          <div class="info-block-value">Puebla, México</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Languages</div>
+          <div class="info-block-value">Spanish (native) · English (Fluent) · German (Intermediate)</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Availability</div>
+          <div class="info-block-value">Inmediate · Able to relocate</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">CV</div>
+          <div class="info-block-value"><a href="Hiram_Jimenez_Resume.pdf" download style="color: var(--accent); text-decoration: none;">↓ Download PDF</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-tag">Skills</div>
+    <h2>Tech Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <div class="skill-cat-title">Design / CAD</div>
+        <div class="skill-cat-divider"></div>
+        <div class="skill-tags">
+          <span class="skill-tag"><img src="img/solid.png" alt="SolidWorks" onerror="this.style.display='none'">SolidWorks</span>
+          <span class="skill-tag"><img src="img/catia.webp" alt="CATIA" alt="CATIA" onerror="this.style.display='none'">CATIA V5</span>
+          <span class="skill-tag"><img src="img/creop.png" alt="PTC Creo" onerror="this.style.display='none'">PTC Creo</span>
+          <span class="skill-tag"><img src="img/3dexp.png" alt="3DExperience" onerror="this.style.display='none'">3DEXPERIENCE</span>
+
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title">Simulation </div>
+        <div class="skill-cat-divider"></div>
+        <div class="skill-tags">
+          <span class="skill-tag"><img src="img/ansys.png" alt="Ansys" onerror="this.style.display='none'">Ansys</span>
+          <span class="skill-tag"><img src="img/starccm.png" alt="Starcmm" onerror="this.style.display='none'">Simcenter STAR-CCM+</span>
+          <span class="skill-tag"><img src="img/matlab.png" alt="matlab" onerror="this.style.display='none'">MATLAB and Simulink</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title">Manufacturing</div>
+        <div class="skill-cat-divider"></div>
+        <div class="skill-tags">
+          <span class="skill-tag"><img src="img/lathe2.png" alt="Ansys" onerror="this.style.display='none'">Lathe</span>
+          <span class="skill-tag"><img src="img/3dp (2).png" alt="Ansys" onerror="this.style.display='none'">3D Printing</span>
+          <span class="skill-tag"><img src="img/machining2.png" alt="Ansys" onerror="this.style.display='none'">CNC Machining</span>
+        </div>
+      </div>
+    
+      
+      <div class="skill-cat">
+        <div class="skill-cat-title">Programming</div>
+        <div class="skill-cat-divider"></div>
+        <div class="skill-tags">
+          <span class="skill-tag"><img src="img/python.png" alt="Ansys" onerror="this.style.display='none'">Python</span>
+          <span class="skill-tag"><img src="img/matlab.png" alt="Ansys" onerror="this.style.display='none'">MATLAB</span>
+          <span class="skill-tag"><img src="img/ard3.png" alt="Ansys" onerror="this.style.display='none'">Arduino</span>
+          
+
+        </div>
+      </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-tag">Proyects</div>
+    <h2>Academic Projects & Internship</h2>
+    <div class="projects-grid">
+
+        <!-- Proyecto 0 -->
+       <a class="project-card" href="#" onclick="return false;">
+        <div class="project-thumb">
+          <div class="project-thumb-icon">
+          <div class="project-thumb">
+  <img src="img/john.jpg" alt="Automatic press prototype" 
+     style="width:100%; height:100%; object-fit:cover; object-position: center 20%;">
+</div>  
+          </div>
+          <span class="project-thumb-label">[ Imagen del proyecto ]</span>
+        </div>
+        <div class="project-info">
+          <div class="project-category">Academic · Design and Release</div>
+          <div class="project-title">Hydraulics Design and Routing Intern at John Deere</div>
+          <div class="project-desc">Formed part of John Deere's spraying machinery design team. As an intern, I designed multiple hydraulic routing layouts and technical drawings while providing support for the development of hydraulic components such as pumps and hoses.  </div>
+          <div class="project-tags">
+            <span class="project-tag">SolidWorks</span>
+            <span class="project-tag">ANSYS</span>
+            <span class="project-tag">FEA</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Proyecto 1 -->
+      <div class="project-card">
+        <div class="project-thumb">
+          <div class="project-thumb-icon">
+          <div class="project-thumb">
+  <img src="img/press.jpeg" alt="Automatic press prototype" 
+     style="width:100%; height:100%; object-fit:cover; object-position: center 30%;">
+</div>  
+          </div>
+          <span class="project-thumb-label">[ Imagen del proyecto ]</span>
+        </div>
+        <div class="project-info">
+          <div class="project-category">Academic · Design and Manufacture</div>
+          <div class="project-title">Automatic Press Prototype for Steel Forming</div>
+          <div class="project-desc">Designed an automatic steel press capable of forming +8 m long steel bars in less than 4 minutes, upgrading the production capacity and ensuring the required dimensions for clients. </div>
+        <div class="project-tags">
+          <a href="files/Electric Press.pdf" target="_blank" class="btn-ghost" 
+            style="font-size:0.78rem; padding: 0.4rem 1rem;">
+            ↗ View Report
+          </a>
+        </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 2 -->
+      <div class="project-card">
+        <div class="project-thumb">
+          <img src="img/ESTACA.jpg" alt="Formula Student Front Wing" style="width:100%; height:100%; object-fit:cover; object-position: 20% center;">
+        </div>
+        <div class="project-info">
+          <div class="project-category">Academic · Design and Simulation</div>
+          <div class="project-title">New Formula Student Front Wing Design</div>
+          <div class="project-desc">Designed and simulated a new front wing for the ESTACA Formula Student team using CATIAV5 and 3DEXPERIENCE collaborative workspaces. Simulated various prototipes using Siemens STAR-CCM+ to compare and select the best wing profile according to drag and downforce outputs.</div>
+          <div class="project-tags">
+            <a href="files/Formula student presentation.pdf" target="_blank" style="display:inline-block; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); text-decoration:none; border:1px solid var(--border-strong); padding:0.3rem 0.85rem; border-radius:3px; font-family:'DM Mono',monospace;">↗ View Report</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 3 -->
+      <div class="project-card">
+        <div class="project-thumb">
+          <img src="img/piaggio.jpg" alt="Powertrain Simulation" style="width:100%; height:100%; object-fit:cover; object-position: center 80%;">
+        </div>
+        <div class="project-info">
+          <div class="project-category">Academic · Design and Simulation</div>
+          <div class="project-title">Powertrain Simulation for EV Conversion Kit</div>
+          <div class="project-desc">Analyzed EV and ICE utility vehicles using a SuperFlow dynamometer. With the performance information of the ICE car, a new electric powertrain was designed. Simulated the results in CarSim to ensure addecuate power and performance in extreme payload conditions.</div>
+          <div class="project-tags">
+            <a href="files/EV Powertrain.pdf" target="_blank" style="display:inline-block; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); text-decoration:none; border:1px solid var(--border-strong); padding:0.3rem 0.85rem; border-radius:3px; font-family:'DM Mono',monospace;">↗ View Report</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 4 -->
+      <div class="project-card">
+        <div class="project-thumb">
+          <img src="img/chasis.jpg" alt="Modular Chassis Design" style="width:100%; height:100%; object-fit:cover; object-position: center 20%;">
+        </div>
+        <div class="project-info">
+          <div class="project-category">Academic · Design and Simulation</div>
+          <div class="project-title">Modular Chassis Design for ICE, EV and Hybrid Vehicles.</div>
+          <div class="project-desc">Used Solidworks surface and solid design tools to create a modular chassis compatible with different vehicle powertrains for production. The model was simulated under extreme working conditions with Ansys Static and Transient Structural tools.</div>
+          <div class="project-tags">
+            <a href="files/Modular Chassis.pdf" target="_blank" style="display:inline-block; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); text-decoration:none; border:1px solid var(--border-strong); padding:0.3rem 0.85rem; border-radius:3px; font-family:'DM Mono',monospace;">↗ View Report</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 5 -->
+      <div class="project-card">
+        <div class="project-thumb">
+          <img src="img/audi.png" alt="Audi Plant Tugger Cart" style="width:100%; height:100%; object-fit:cover; object-position: center 20%;">
+        </div>
+        <div class="project-info">
+          <div class="project-category">Academic · Design and Manufacture</div>
+          <div class="project-title">Audi Plant Tugger Cart Redesign</div>
+          <div class="project-desc">Manufactured and reengineered the tugger carts at Audi Puebla's plant to implement a manual propulsion gear mechanism and reduce work injuries. The mechanism assembly was designed in Solidworks and the dynamic tests were performed using AdamsView.</div>
+          <div class="project-tags">
+            <a href="files/Audi.pdf" target="_blank" style="display:inline-block; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); text-decoration:none; border:1px solid var(--border-strong); padding:0.3rem 0.85rem; border-radius:3px; font-family:'DM Mono',monospace;">↗ View Report</a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Proyecto 7 -->
+      <div class="project-card">
+        <div class="project-thumb">
+          <img src="img/MIT.jpeg" alt="MIT LIFT Lab" style="width:100%; height:100%; object-fit:cover; object-position: center 20%;">
+        </div>
+        <div class="project-info">
+          <div class="project-category">Academic · Data Analysis</div>
+          <div class="project-title">MIT LIFT Lab Fest Data Science Project</div>
+          <div class="project-desc">Collaborated with the MIT Low Income Firm Transformation Lab in a data science project to increase local microretailers' income. The relevant data was analyzed using python and the project was presented in Mexico City and Boston, achieved 2nd place in the contest.</div>
+          <div class="project-tags">
+            <a href="files/Project SparkUp.pdf" target="_blank" style="display:inline-block; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); text-decoration:none; border:1px solid var(--border-strong); padding:0.3rem 0.85rem; border-radius:3px; font-family:'DM Mono',monospace;">↗ View Report</a>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-tag">Contact</div>
+    <h2>Thank you for visiting!</h2>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p>
+          If you have any questions or would like to get in touch, please don't hesitate to contact me :) 
+        </p>
+        <div class="contact-links">
+          <a href="mailto:hiram.jmz.cbr@gmail.com" class="contact-link">
+            <span class="contact-link-icon">Email</span>
+            hiram.jmz.cbr@gmail.com
+          </a>
+          <a href="www.linkedin.com/in/hiramjmz" class="contact-link" target="_blank">
+            <span class="contact-link-icon">LinkedIn</span>
+            linkedin.com/in/hiramjmz
+          </a>
+
+          </a>
+          <a href="tel:+52-221-333-8440" class="contact-link">
+            <span class="contact-link-icon">Teléfono</span>
+            +52 221 333 8440
+          </a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="contact-form-group">
+          <label class="contact-form-label">Name</label>
+          <input type="text" placeholder="">
+        </div>
+        <div class="contact-form-group">
+          <label class="contact-form-label">Mail</label>
+          <input type="email" placeholder="">
+        </div>
+        <div class="contact-form-group">
+          <label class="contact-form-label">Message</label>
+          <textarea placeholder="Add your message here"></textarea>
+        </div>
+        <a href="mailto:tu@email.com" class="btn-primary" style="display:inline-block; margin-top:0.5rem;">Send</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2025 Hiram Jiménez · Mechanical Engineer</span>
+    <span class="footer-copy">Puebla, México</span>
+  </div>
+</footer>
+
+</body>
+</html>
